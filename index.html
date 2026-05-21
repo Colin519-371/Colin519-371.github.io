@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NorthRate Mortgages — Canada's Best Mortgage Rates</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --navy: #0D1B35; --navy-mid: #1A2E52; --gold: #C8973F;
+    --gold-light: #E8B86D; --cream: #F7F3ED; --cream-dark: #EDE7DC;
+    --text-main: #0D1B35; --text-muted: #5A6478; --white: #FFFFFF;
+  }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; font-weight: 400; color: var(--text-main); background: var(--cream); overflow-x: hidden; }
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: rgba(13,27,53,0.97); backdrop-filter: blur(8px); padding: 0 5%; display: flex; align-items: center; justify-content: space-between; height: 68px; }
+  .logo { font-family: 'Playfair Display', serif; font-size: 22px; color: var(--white); letter-spacing: 0.02em; }
+  .logo span { color: var(--gold); }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a { color: rgba(255,255,255,0.75); text-decoration: none; font-size: 14px; font-weight: 400; letter-spacing: 0.04em; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--gold-light); }
+  .nav-cta { background: var(--gold); color: var(--navy) !important; padding: 8px 20px; border-radius: 4px; font-weight: 500 !important; }
+  .nav-cta:hover { background: var(--gold-light) !important; color: var(--navy) !important; }
+  .hero { min-height: 100vh; background: var(--navy); display: grid; grid-template-columns: 1fr 1fr; align-items: center; padding: 100px 5% 60px; gap: 60px; position: relative; overflow: hidden; }
+  .hero::before { content: ''; position: absolute; top: -20%; right: -10%; width: 600px; height: 600px; background: radial-gradient(circle, rgba(200,151,63,0.12) 0%, transparent 70%); border-radius: 50%; }
+  .hero-badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(200,151,63,0.15); border: 1px solid rgba(200,151,63,0.3); color: var(--gold-light); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; padding: 6px 14px; border-radius: 2px; margin-bottom: 28px; }
+  .hero-badge::before { content: '🍁'; font-size: 14px; }
+  h1 { font-family: 'Playfair Display', serif; font-size: clamp(40px, 5vw, 62px); font-weight: 700; color: var(--white); line-height: 1.15; margin-bottom: 24px; }
+  h1 em { font-style: normal; color: var(--gold); display: block; }
+  .hero p { font-size: 17px; color: rgba(255,255,255,0.65); line-height: 1.7; margin-bottom: 40px; max-width: 460px; }
+  .hero-stats { display: flex; gap: 36px; margin-top: 48px; }
+  .stat-num { font-family: 'Playfair Display', serif; font-size: 28px; color: var(--gold); font-weight: 700; display: block; }
+  .stat-label { font-size: 12px; color: rgba(255,255,255,0.5); text-transform: uppercase; letter-spacing: 0.08em; }
+  .form-card { background: var(--white); border-radius: 12px; padding: 36px 32px; box-shadow: 0 40px 80px rgba(0,0,0,0.3); position: relative; z-index: 2; animation: fadeUp 0.6s 0.25s ease both; }
+  .form-card h2 { font-family: 'Playfair Display', serif; font-size: 22px; color: var(--navy); margin-bottom: 6px; }
+  .form-card > p { font-size: 13px; color: var(--text-muted); margin-bottom: 24px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .form-group { margin-bottom: 14px; }
+  .form-group.full { grid-column: 1 / -1; }
+  label { display: block; font-size: 11px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 6px; }
+  input, select { width: 100%; padding: 11px 14px; border: 1.5px solid #E2DDD6; border-radius: 6px; font-family: 'DM Sans', sans-serif; font-size: 14px; color: var(--navy); background: var(--white); transition: border-color 0.2s; appearance: none; }
+  input:focus, select:focus { outline: none; border-color: var(--gold); }
+  input::placeholder { color: #BDB8B0; }
+  .btn-primary { width: 100%; background: var(--navy); color: var(--white); border: none; padding: 15px 24px; border-radius: 6px; font-family: 'DM Sans', sans-serif; font-size: 15px; font-weight: 500; cursor: pointer; letter-spacing: 0.02em; margin-top: 8px; transition: background 0.2s, transform 0.1s; display: flex; align-items: center; justify-content: center; gap: 8px; }
+  .btn-primary:hover { background: var(--navy-mid); }
+  .btn-primary:active { transform: scale(0.99); }
+  .btn-primary::after { content: '→'; font-size: 16px; }
+  .form-trust { display: flex; align-items: center; gap: 6px; font-size: 11px; color: var(--text-muted); margin-top: 12px; justify-content: center; }
+  .form-trust::before { content: '🔒'; font-size: 12px; }
+  .trust-bar { background: var(--navy-mid); padding: 18px 5%; display: flex; align-items: center; justify-content: center; gap: 48px; flex-wrap: wrap; }
+  .trust-item { display: flex; align-items: center; gap: 10px; color: rgba(255,255,255,0.7); font-size: 13px; font-weight: 300; }
+  .trust-icon { width: 28px; height: 28px; background: rgba(200,151,63,0.2); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 14px; }
+  .section { padding: 80px 5%; }
+  .section-label { font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold); font-weight: 500; margin-bottom: 12px; }
+  h2.section-title { font-family: 'Playfair Display', serif; font-size: clamp(28px, 4vw, 42px); color: var(--navy); line-height: 1.2; margin-bottom: 16px; }
+  .section-sub { font-size: 16px; color: var(--text-muted); line-height: 1.65; max-width: 560px; margin-bottom: 48px; }
+  .rates-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .rate-card { background: var(--white); border-radius: 10px; padding: 28px 24px; border: 1.5px solid var(--cream-dark); position: relative; transition: transform 0.2s, box-shadow 0.2s; }
+  .rate-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(13,27,53,0.1); }
+  .rate-card.featured { border-color: var(--gold); background: var(--navy); }
+  .rate-badge { position: absolute; top: -12px; left: 20px; background: var(--gold); color: var(--navy); font-size: 11px; font-weight: 500; padding: 4px 12px; border-radius: 3px; letter-spacing: 0.06em; text-transform: uppercase; }
+  .rate-type { font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-muted); margin-bottom: 12px; }
+  .rate-card.featured .rate-type { color: rgba(255,255,255,0.5); }
+  .rate-number { font-family: 'Playfair Display', serif; font-size: 42px; font-weight: 700; color: var(--navy); line-height: 1; }
+  .rate-card.featured .rate-number { color: var(--gold); }
+  .rate-number sup { font-size: 20px; vertical-align: super; }
+  .rate-number sub { font-size: 16px; color: var(--text-muted); vertical-align: baseline; }
+  .rate-card.featured .rate-number sub { color: rgba(255,255,255,0.4); }
+  .rate-desc { font-size: 13px; color: var(--text-muted); margin-top: 10px; line-height: 1.5; }
+  .rate-card.featured .rate-desc { color: rgba(255,255,255,0.55); }
+  .rate-cta { display: inline-block; margin-top: 20px; font-size: 13px; font-weight: 500; color: var(--gold); text-decoration: none; letter-spacing: 0.04em; }
+  .rate-cta::after { content: ' →'; }
+  .how-section { background: var(--navy); padding: 80px 5%; }
+  .how-section .section-label { color: var(--gold); }
+  .steps { display: grid; grid-template-columns: repeat(4,1fr); gap: 2px; margin-top: 48px; }
+  .step { background: rgba(255,255,255,0.04); padding: 32px 24px; border-top: 2px solid transparent; transition: border-color 0.3s, background 0.3s; }
+  .step:hover { border-top-color: var(--gold); background: rgba(255,255,255,0.07); }
+  .step-num { font-family: 'Playfair Display', serif; font-size: 36px; font-weight: 700; color: rgba(200,151,63,0.25); margin-bottom: 16px; display: block; }
+  .step h3 { font-size: 16px; font-weight: 500; color: var(--white); margin-bottom: 10px; }
+  .step p { font-size: 13px; color: rgba(255,255,255,0.45); line-height: 1.65; }
+  .testimonials { padding: 80px 5%; background: var(--cream-dark); }
+  .test-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; margin-top: 48px; }
+  .test-card { background: var(--white); border-radius: 10px; padding: 28px 24px; border: 1px solid rgba(0,0,0,0.06); }
+  .stars { color: var(--gold); font-size: 14px; margin-bottom: 14px; letter-spacing: 2px; }
+  .test-quote { font-size: 14px; color: var(--text-main); line-height: 1.7; font-style: italic; margin-bottom: 20px; }
+  .test-author { display: flex; align-items: center; gap: 12px; }
+  .avatar { width: 38px; height: 38px; border-radius: 50%; background: var(--navy); color: var(--gold); display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 500; }
+  .author-name { font-size: 14px; font-weight: 500; color: var(--navy); }
+  .author-city { font-size: 12px; color: var(--text-muted); }
+  .bottom-cta { background: var(--gold); padding: 80px 5%; display: flex; align-items: center; justify-content: space-between; gap: 40px; flex-wrap: wrap; }
+  .bottom-cta h2 { font-family: 'Playfair Display', serif; font-size: clamp(24px, 3vw, 36px); color: var(--navy); }
+  .bottom-cta p { font-size: 15px; color: rgba(13,27,53,0.65); margin-top: 8px; }
+  .btn-dark { background: var(--navy); color: var(--white); border: none; padding: 16px 36px; border-radius: 6px; font-family: 'DM Sans', sans-serif; font-size: 15px; font-weight: 500; cursor: pointer; white-space: nowrap; transition: background 0.2s; letter-spacing: 0.02em; }
+  .btn-dark:hover { background: var(--navy-mid); }
+  footer { background: #080F1E; padding: 40px 5%; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 20px; }
+  .footer-logo { font-family: 'Playfair Display', serif; font-size: 18px; color: rgba(255,255,255,0.4); }
+  .footer-logo span { color: var(--gold); }
+  .footer-links { display: flex; gap: 24px; }
+  .footer-links a { color: rgba(255,255,255,0.3); font-size: 12px; text-decoration: none; letter-spacing: 0.04em; transition: color 0.2s; }
+  .footer-links a:hover { color: rgba(255,255,255,0.6); }
+  .footer-copy { font-size: 11px; color: rgba(255,255,255,0.2); }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+  .hero-content > * { animation: fadeUp 0.6s ease both; }
+  .hero-content > *:nth-child(1) { animation-delay: 0.1s; }
+  .hero-content > *:nth-child(2) { animation-delay: 0.2s; }
+  .hero-content > *:nth-child(3) { animation-delay: 0.3s; }
+  .hero-content > *:nth-child(4) { animation-delay: 0.4s; }
+  .success-msg { display: none; background: #EAF7F0; border: 1px solid #5AB887; border-radius: 8px; padding: 20px; text-align: center; margin-top: 12px; color: #1A6840; font-size: 14px; line-height: 1.5; }
+  .success-msg strong { display: block; font-size: 16px; margin-bottom: 4px; }
+</style>
+</head>
+<body>
+<nav>
+  <div class="logo">North<span>Rate</span></div>
+  <ul class="nav-links">
+    <li><a href="#rates">Rates</a></li>
+    <li><a href="#how">How it Works</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#contact" class="nav-cta">Get My Rate</a></li>
+  </ul>
+</nav>
+
+<section class="hero" id="home">
+  <div class="hero-content">
+    <div class="hero-badge">Canada's Mortgage Marketplace</div>
+    <h1>Your Best Mortgage Rate <em>Starts Here</em></h1>
+    <p>Compare rates from 50+ lenders across Canada in minutes — no commitment, no credit check. Real savings, real fast.</p>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-num">$800M+</span><span class="stat-label">Funded this year</span></div>
+      <div class="stat"><span class="stat-num">50+</span><span class="stat-label">Lending partners</span></div>
+      <div class="stat"><span class="stat-num">4.9★</span><span class="stat-label">Google rating</span></div>
+    </div>
+  </div>
+  <div class="form-card" id="contact">
+    <h2>Get Your Free Rate</h2>
+    <p>Takes 2 minutes · No credit check · 100% free</p>
+    <div class="form-row">
+      <div class="form-group"><label>First name</label><input type="text" id="fname" placeholder="Sarah"></div>
+      <div class="form-group"><label>Last name</label><input type="text" id="lname" placeholder="Leblanc"></div>
+      <div class="form-group"><label>Email address</label><input type="email" id="email" placeholder="sarah@email.com"></div>
+      <div class="form-group"><label>Phone number</label><input type="tel" id="phone" placeholder="(416) 555-0100"></div>
+      <div class="form-group full"><label>Province</label>
+        <select id="province">
+          <option value="">Select your province</option>
+          <option>Ontario</option><option>British Columbia</option><option>Quebec</option>
+          <option>Alberta</option><option>Manitoba</option><option>Saskatchewan</option>
+          <option>Nova Scotia</option><option>New Brunswick</option>
+          <option>Newfoundland &amp; Labrador</option><option>Prince Edward Island</option>
+        </select>
+      </div>
+      <div class="form-group full"><label>I am looking to...</label>
+        <select id="purpose">
+          <option value="">Select mortgage type</option>
+          <option>Purchase a home</option><option>Renew my mortgage</option>
+          <option>Refinance my mortgage</option><option>Purchase an investment property</option>
+          <option>Home equity line of credit</option>
+        </select>
+      </div>
+      <div class="form-group full"><label>Purchase / property value</label>
+        <select id="amount">
+          <option value="">Select a range</option>
+          <option>Under $300,000</option><option>$300,000 – $500,000</option>
+          <option>$500,000 – $750,000</option><option>$750,000 – $1,000,000</option>
+          <option>Over $1,000,000</option>
+        </select>
+      </div>
+    </div>
+    <button class="btn-primary" onclick="handleSubmit()">Find My Best Rate</button>
+    <div class="success-msg" id="successMsg">
+      <strong>🎉 You're in! A mortgage advisor will be in touch shortly.</strong>
+      We'll compare rates from 50+ lenders and send your personalized options within 1 business hour.
+    </div>
+    <p class="form-trust">Your information is encrypted and never sold.</p>
+  </div>
+</section>
+
+<div class="trust-bar">
+  <div class="trust-item"><div class="trust-icon">🏦</div> 50+ Canadian Lenders</div>
+  <div class="trust-item"><div class="trust-icon">🍁</div> FSRA &amp; BCFSA Licensed</div>
+  <div class="trust-item"><div class="trust-icon">🔒</div> 256-bit SSL Encryption</div>
+  <div class="trust-item"><div class="trust-icon">✅</div> No Credit Check Required</div>
+</div>
+
+<section class="section" id="rates">
+  <div class="section-label">Today's Best Rates</div>
+  <h2 class="section-title">Competitive Rates for Every Canadian</h2>
+  <p class="section-sub">Rates updated daily from our network of big banks, credit unions, and monoline lenders.</p>
+  <div class="rates-grid">
+    <div class="rate-card">
+      <div class="rate-type">5-Year Fixed</div>
+      <div class="rate-number"><sup>%</sup>4.79<sub>/yr</sub></div>
+      <p class="rate-desc">Best for stability. Lock in predictable payments for 5 years.</p>
+      <a href="#contact" class="rate-cta">Apply now</a>
+    </div>
+    <div class="rate-card featured">
+      <div class="rate-badge">Most Popular</div>
+      <div class="rate-type">3-Year Fixed</div>
+      <div class="rate-number"><sup>%</sup>4.49<sub>/yr</sub></div>
+      <p class="rate-desc">A sweet spot of savings and security. Popular with Canadians renewing in 2025.</p>
+      <a href="#contact" class="rate-cta" style="color: var(--gold);">Apply now</a>
+    </div>
+    <div class="rate-card">
+      <div class="rate-type">5-Year Variable</div>
+      <div class="rate-number"><sup>%</sup>4.25<sub>/yr</sub></div>
+      <p class="rate-desc">Currently the lowest available. Ideal if you expect rates to drop.</p>
+      <a href="#contact" class="rate-cta">Apply now</a>
+    </div>
+  </div>
+  <p style="font-size:12px; color: var(--text-muted); margin-top: 20px;">*Rates shown are best available as of today for qualified buyers. OAC. Rates may vary by province.</p>
+</section>
+
+<section class="how-section" id="how">
+  <div class="section-label">Simple Process</div>
+  <h2 class="section-title" style="color: var(--white);">Four Steps to Your <em style="font-style:normal; color: var(--gold);">Best Rate</em></h2>
+  <p class="section-sub" style="color: rgba(255,255,255,0.5);">We do the hard work of comparing lenders so you don't have to.</p>
+  <div class="steps">
+    <div class="step"><span class="step-num">01</span><h3>Tell us about your mortgage</h3><p>Fill out the quick 2-minute form — no SIN number or credit check needed.</p></div>
+    <div class="step"><span class="step-num">02</span><h3>We shop 50+ lenders</h3><p>Our advisors compare banks, credit unions, and monolines on your behalf.</p></div>
+    <div class="step"><span class="step-num">03</span><h3>Receive your rate options</h3><p>Get a personalized comparison within 1 business hour — completely free.</p></div>
+    <div class="step"><span class="step-num">04</span><h3>Close with confidence</h3><p>Lock in your rate with a dedicated advisor who handles the paperwork.</p></div>
+  </div>
+</section>
+
+<section class="testimonials" id="reviews">
+  <div class="section-label">Client Reviews</div>
+  <h2 class="section-title">Canadians Love Their Rates</h2>
+  <div class="test-grid">
+    <div class="test-card">
+      <div class="stars">★★★★★</div>
+      <p class="test-quote">"NorthRate saved us over $14,000 over our mortgage term. We were blown away by how easy the whole process was."</p>
+      <div class="test-author"><div class="avatar">MJ</div><div><div class="author-name">Melissa &amp; James T.</div><div class="author-city">Toronto, ON</div></div></div>
+    </div>
+    <div class="test-card">
+      <div class="stars">★★★★★</div>
+      <p class="test-quote">"I called my bank first and they quoted me 5.2%. NorthRate got me 4.49% on a 3-year fixed. I'll never go to a bank again."</p>
+      <div class="test-author"><div class="avatar">RP</div><div><div class="author-name">Raj P.</div><div class="author-city">Vancouver, BC</div></div></div>
+    </div>
+    <div class="test-card">
+      <div class="stars">★★★★★</div>
+      <p class="test-quote">"As a first-time buyer, I had no idea where to start. The advisor was patient and got me approved in 3 days."</p>
+      <div class="test-author"><div class="avatar">CD</div><div><div class="author-name">Chloé D.</div><div class="author-city">Montreal, QC</div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="bottom-cta">
+  <div>
+    <h2>Ready to find your best rate?</h2>
+    <p>Join thousands of Canadians who saved with NorthRate — completely free, no obligation.</p>
+  </div>
+  <button class="btn-dark" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Get My Free Rate →</button>
+</section>
+
+<footer>
+  <div class="footer-logo">North<span>Rate</span></div>
+  <div class="footer-links">
+    <a href="#">Privacy Policy</a>
+    <a href="#">Terms of Service</a>
+    <a href="#">PIPEDA Compliance</a>
+    <a href="#">Contact Us</a>
+  </div>
+  <div class="footer-copy">© 2025 NorthRate Mortgages Inc. Licensed in all Canadian provinces.</div>
+</footer>
+
+<script>
+function handleSubmit() {
+  const fname = document.getElementById('fname').value.trim();
+  const email = document.getElementById('email').value.trim();
+  const province = document.getElementById('province').value;
+  const purpose = document.getElementById('purpose').value;
+  if (!fname || !email || !province || !purpose) {
+    alert('Please fill in all required fields.');
+    return;
+  }
+  document.querySelector('.btn-primary').style.display = 'none';
+  document.getElementById('successMsg').style.display = 'block';
+}
+</script>
+</body>
+</html>
